@@ -129,7 +129,7 @@ We provide convenient scripts to manage your installation (located in the `scrip
 
 ## Disclaimer
 
-This project is strictly for **educational and research purposes**. Using automated bots on Chess.com violates their Terms of Service and will likely result in your account being banned. The developers hold no responsibility for any consequences that arise from using this software. **Do not use this tool to cheat against human players.**
+> This project is strictly for **educational and research purposes**. Using automated bots on Chess.com violates their Terms of Service and will likely result in your account being banned. The developers hold no responsibility for any consequences that arise from using this software. **Do not use this tool to cheat against human players.**
 
 ## License
 
