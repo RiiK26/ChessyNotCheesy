@@ -6,7 +6,7 @@
 set -e
 
 # Configuration
-STOCKFISH_VERSION="18"
+STOCKFISH_VERSION="19"
 STOCKFISH_TAR="stockfish-ubuntu-x86-64-avx2.tar"
 DOWNLOAD_URL="https://github.com/official-stockfish/Stockfish/releases/download/sf_${STOCKFISH_VERSION}/${STOCKFISH_TAR}"
 BIN_DIR="bin"
