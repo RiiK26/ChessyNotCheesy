@@ -26,10 +26,20 @@ bool ThemeManager::load_piece_theme(const std::string& piece_name)
 {
   piece_templates_.clear();
 
-  std::map<int, std::string> piece_files = {{1, "wp.png"},  {2, "wn.png"},  {3, "wb.png"},
-                                            {4, "wr.png"},  {5, "wq.png"},  {6, "wk.png"},
-                                            {7, "bp.png"},  {8, "bn.png"},  {9, "bb.png"},
-                                            {10, "br.png"}, {11, "bq.png"}, {12, "bk.png"}};
+  std::map<int, std::string> piece_files = {
+    {1,  "wp.png"},
+    {2,  "wn.png"},
+    {3,  "wb.png"},
+    {4,  "wr.png"},
+    {5,  "wq.png"},
+    {6,  "wk.png"},
+    {7,  "bp.png"},
+    {8,  "bn.png"},
+    {9,  "bb.png"},
+    {10, "br.png"},
+    {11, "bq.png"},
+    {12, "bk.png"}
+  };
 
   bool        all_loaded = true;
   std::string base_path  = "themes/pieces/" + piece_name + "/";
@@ -50,10 +60,10 @@ bool ThemeManager::load_piece_theme(const std::string& piece_name)
         cv::merge(std::vector<cv::Mat>{channels[0], channels[1], channels[2]}, bgr);
         piece_templates_[kv.first] = bgr;
 
-        cv::Mat mask = channels[3];
+        cv::Mat mask               = channels[3];
         // We use the exact mask without heavy erosion so we preserve the dark outlines.
         // Preserving outlines ensures empty light squares aren't falsely detected as white pieces.
-        piece_masks_[kv.first] = mask;
+        piece_masks_[kv.first]     = mask;
       }
       else {
         piece_templates_[kv.first] = img;
@@ -70,9 +80,7 @@ bool ThemeManager::load_piece_theme(const std::string& piece_name)
   return false;
 }
 
-bool ThemeManager::load_default_config(
-  std::string& out_board_name, std::string& out_piece_name
-) const
+bool ThemeManager::load_default_config(std::string& out_board_name, std::string& out_piece_name) const
 {
   std::ifstream in("themes/default.cfg");
   if (!in.is_open())
@@ -111,10 +119,7 @@ cv::Mat ThemeManager::get_mask(int piece_id) const
 
 cv::Mat ThemeManager::get_board_corner_template() const { return board_corner_; }
 
-std::vector<std::string> ThemeManager::get_available_pieces() const
-{
-  return scan_directory("themes/pieces");
-}
+std::vector<std::string> ThemeManager::get_available_pieces() const { return scan_directory("themes/pieces"); }
 
 std::vector<std::string> ThemeManager::scan_directory(const std::string& path) const
 {

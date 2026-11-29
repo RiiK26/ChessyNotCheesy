@@ -7,7 +7,7 @@
  * VirtualMouse — Kernel-level virtual absolute pointer
  *
  * Uses /dev/uinput to create a virtual tablet device.
- * This completely bypasses Wayland's pointer isolation and 
+ * This completely bypasses Wayland's pointer isolation and
  * works identically on both X11 and Wayland.
  */
 class VirtualMouse

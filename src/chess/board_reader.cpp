@@ -25,8 +25,7 @@ cv::Mat BoardReader::capture_to_mat()
 
   // ScreenCapture returns BGRA format pixels
   cv::Mat img(
-    capture_.get_capture_height(), capture_.get_capture_width(), CV_8UC4, (void*) buffer,
-    capture_.get_bytes_per_line()
+    capture_.get_capture_height(), capture_.get_capture_width(), CV_8UC4, (void*) buffer, capture_.get_bytes_per_line()
   );
 
   // OpenCV matchTemplate often works better with BGR or grayscale
@@ -101,8 +100,7 @@ Board BoardReader::read_board()
   // Increase margin to 16 to allow for up to 16 pixels of manual calibration error or window shift
   int margin = 16;
   if (!capture_.capture_region(
-        board_tl_x_ - margin, board_tl_y_ - margin, (square_size_ * 8) + (margin * 2),
-        (square_size_ * 8) + (margin * 2)
+        board_tl_x_ - margin, board_tl_y_ - margin, (square_size_ * 8) + (margin * 2), (square_size_ * 8) + (margin * 2)
       ))
     return board;
   cv::Mat screen = capture_to_mat();
@@ -126,13 +124,9 @@ Board BoardReader::read_board()
       }
 
       if (search_templ.cols != square_size_ || search_templ.rows != square_size_) {
-        cv::resize(
-          search_templ, search_templ, cv::Size(square_size_, square_size_), 0, 0, cv::INTER_LINEAR
-        );
+        cv::resize(search_templ, search_templ, cv::Size(square_size_, square_size_), 0, 0, cv::INTER_LINEAR);
         if (!search_mask.empty()) {
-          cv::resize(
-            search_mask, search_mask, cv::Size(square_size_, square_size_), 0, 0, cv::INTER_NEAREST
-          );
+          cv::resize(search_mask, search_mask, cv::Size(square_size_, square_size_), 0, 0, cv::INTER_NEAREST);
         }
       }
 
@@ -157,16 +151,16 @@ Board BoardReader::read_board()
       int screen_file = playing_white_ ? file : (7 - file);
       int screen_rank = playing_white_ ? (7 - rank) : rank;
 
-      int sx = (screen_file * square_size_) + margin;
-      int sy = (screen_rank * square_size_) + margin;
+      int sx          = (screen_file * square_size_) + margin;
+      int sy          = (screen_rank * square_size_) + margin;
 
-      int roi_x = std::max(0, sx - margin);
-      int roi_y = std::max(0, sy - margin);
-      int roi_w = square_size_ + (margin * 2);
-      int roi_h = square_size_ + (margin * 2);
+      int roi_x       = std::max(0, sx - margin);
+      int roi_y       = std::max(0, sy - margin);
+      int roi_w       = square_size_ + (margin * 2);
+      int roi_h       = square_size_ + (margin * 2);
 
-      roi_w = std::min(roi_w, screen.cols - roi_x);
-      roi_h = std::min(roi_h, screen.rows - roi_y);
+      roi_w           = std::min(roi_w, screen.cols - roi_x);
+      roi_h           = std::min(roi_h, screen.rows - roi_y);
 
       cv::Rect roi(roi_x, roi_y, roi_w, roi_h);
       cv::Mat  square = screen(roi);
@@ -201,9 +195,7 @@ Board BoardReader::read_board()
 
         cv::Mat result;
         if (!pt.search_mask_3c.empty()) {
-          cv::matchTemplate(
-            square_blur, pt.templ_blur, result, cv::TM_SQDIFF_NORMED, pt.search_mask_3c
-          );
+          cv::matchTemplate(square_blur, pt.templ_blur, result, cv::TM_SQDIFF_NORMED, pt.search_mask_3c);
         }
         else {
           cv::matchTemplate(square_blur, pt.templ_blur, result, cv::TM_SQDIFF_NORMED);
@@ -227,8 +219,8 @@ Board BoardReader::read_board()
 
       if (rank == 0 && file == 0) {
         printf(
-          "[BoardReader] Debug: square (0,0) ROI=(%d,%d %dx%d) best_match = %f, best_piece = %d\n",
-          roi_x, roi_y, roi_w, roi_h, best_match, (int) best_piece
+          "[BoardReader] Debug: square (0,0) ROI=(%d,%d %dx%d) best_match = %f, best_piece = %d\n", roi_x, roi_y, roi_w,
+          roi_h, best_match, (int) best_piece
         );
       }
 

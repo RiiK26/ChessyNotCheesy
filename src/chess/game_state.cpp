@@ -83,10 +83,8 @@ bool GameState::update(const Board& detected_board)
       bool was_empty = (board_[r][f] == Piece::EMPTY);
       bool now_empty = (detected_board[r][f] == Piece::EMPTY);
 
-      bool was_white =
-        (!was_empty && board_[r][f] >= Piece::WHITE_PAWN && board_[r][f] <= Piece::WHITE_KING);
-      bool now_white =
-        (detected_board[r][f] >= Piece::WHITE_PAWN && detected_board[r][f] <= Piece::WHITE_KING);
+      bool was_white = (!was_empty && board_[r][f] >= Piece::WHITE_PAWN && board_[r][f] <= Piece::WHITE_KING);
+      bool now_white = (detected_board[r][f] >= Piece::WHITE_PAWN && detected_board[r][f] <= Piece::WHITE_KING);
 
       if (was_empty != now_empty || (!was_empty && !now_empty && was_white != now_white)) {
         changed = true;
@@ -111,9 +109,7 @@ bool GameState::update(const Board& detected_board)
     }
     else {
       // Could not isolate a single move
-      printf(
-        "[GameState] ERROR: Move detection failed! The board changed, but no valid move was found.\n"
-      );
+      printf("[GameState] ERROR: Move detection failed! The board changed, but no valid move was found.\n");
       printf("[GameState] Emptied or filled squares were ambiguous.\n");
       // Do not update board_, we will try again next tick
       board_changed_ = false;
@@ -133,8 +129,7 @@ std::string GameState::detect_move(const Board& old_board, const Board& new_boar
   std::vector<std::pair<int, int>> filled;   // squares that became occupied or changed piece
   std::vector<std::pair<int, int>> changed;  // squares where piece color changed
 
-  auto check_promotion =
-    [&](const std::string& move, int src_x, int src_y, int dst_x, int dst_y) -> std::string {
+  auto check_promotion = [&](const std::string& move, int src_x, int src_y, int dst_x, int dst_y) -> std::string {
     if (move.empty())
       return move;
     Piece p = old_board[src_y][src_x];
@@ -166,10 +161,8 @@ std::string GameState::detect_move(const Board& old_board, const Board& new_boar
       }
       else if (!old_empty && !new_empty) {
         // Both occupied — check if piece color changed (capture + new piece)
-        bool old_white =
-          (old_board[r][f] >= Piece::WHITE_PAWN && old_board[r][f] <= Piece::WHITE_KING);
-        bool new_white =
-          (new_board[r][f] >= Piece::WHITE_PAWN && new_board[r][f] <= Piece::WHITE_KING);
+        bool old_white = (old_board[r][f] >= Piece::WHITE_PAWN && old_board[r][f] <= Piece::WHITE_KING);
+        bool new_white = (new_board[r][f] >= Piece::WHITE_PAWN && new_board[r][f] <= Piece::WHITE_KING);
         if (old_white != new_white) {
           changed.push_back({f, r});
         }
@@ -179,10 +172,7 @@ std::string GameState::detect_move(const Board& old_board, const Board& new_boar
 
   // DEBUG PRINT
   if (!emptied.empty() || !filled.empty() || !changed.empty()) {
-    printf(
-      "[GameState] Debug: emptied=%zu, filled=%zu, changed=%zu\n", emptied.size(), filled.size(),
-      changed.size()
-    );
+    printf("[GameState] Debug: emptied=%zu, filled=%zu, changed=%zu\n", emptied.size(), filled.size(), changed.size());
     for (auto& sq : emptied)
       printf("  Emptied: %s\n", square_to_uci(sq.first, sq.second).c_str());
     for (auto& sq : filled)
@@ -194,8 +184,7 @@ std::string GameState::detect_move(const Board& old_board, const Board& new_boar
   // Simple move: one square emptied, one filled
   if (emptied.size() == 1 && filled.size() == 1 && changed.empty()) {
     return check_promotion(
-      square_to_uci(emptied[0].first, emptied[0].second)
-        + square_to_uci(filled[0].first, filled[0].second),
+      square_to_uci(emptied[0].first, emptied[0].second) + square_to_uci(filled[0].first, filled[0].second),
       emptied[0].first, emptied[0].second, filled[0].first, filled[0].second
     );
   }
@@ -203,8 +192,7 @@ std::string GameState::detect_move(const Board& old_board, const Board& new_boar
   // Capture: one emptied, one changed
   if (emptied.size() == 1 && filled.empty() && changed.size() == 1) {
     return check_promotion(
-      square_to_uci(emptied[0].first, emptied[0].second)
-        + square_to_uci(changed[0].first, changed[0].second),
+      square_to_uci(emptied[0].first, emptied[0].second) + square_to_uci(changed[0].first, changed[0].second),
       emptied[0].first, emptied[0].second, changed[0].first, changed[0].second
     );
   }
@@ -237,8 +225,7 @@ std::string GameState::detect_move(const Board& old_board, const Board& new_boar
 
     if (emptied.size() == 2 && filled.size() == 2) {
       // Fallback: first emptied → first filled
-      return square_to_uci(emptied[0].first, emptied[0].second)
-           + square_to_uci(filled[0].first, filled[0].second);
+      return square_to_uci(emptied[0].first, emptied[0].second) + square_to_uci(filled[0].first, filled[0].second);
     }
   }
 
@@ -249,8 +236,7 @@ std::string GameState::detect_move(const Board& old_board, const Board& new_boar
       if (std::abs(e.first - filled[0].first) <= 1) {
         Piece p = old_board[e.second][e.first];
         if (p == Piece::WHITE_PAWN || p == Piece::BLACK_PAWN) {
-          return square_to_uci(e.first, e.second)
-               + square_to_uci(filled[0].first, filled[0].second);
+          return square_to_uci(e.first, e.second) + square_to_uci(filled[0].first, filled[0].second);
         }
       }
     }
@@ -268,8 +254,8 @@ std::string GameState::detect_move(const Board& old_board, const Board& new_boar
 
     auto& dest = !filled.empty() ? filled[0] : changed[0];
     return check_promotion(
-      square_to_uci(emptied[0].first, emptied[0].second) + square_to_uci(dest.first, dest.second),
-      emptied[0].first, emptied[0].second, dest.first, dest.second
+      square_to_uci(emptied[0].first, emptied[0].second) + square_to_uci(dest.first, dest.second), emptied[0].first,
+      emptied[0].second, dest.first, dest.second
     );
   }
 
@@ -289,17 +275,12 @@ void GameState::apply_move(const std::string& uci_move)
 
   Piece moving = board_[from_rank][from_file];
   if (moving == Piece::EMPTY) {
-    printf(
-      "[GameState] WARNING: Attempted to move an empty square! (%s). Ignoring.\n", uci_move.c_str()
-    );
+    printf("[GameState] WARNING: Attempted to move an empty square! (%s). Ignoring.\n", uci_move.c_str());
     return;
   }
 
   // Handle castling
-  if (
-    (moving == Piece::WHITE_KING || moving == Piece::BLACK_KING)
-    && std::abs(to_file - from_file) == 2
-  ) {
+  if ((moving == Piece::WHITE_KING || moving == Piece::BLACK_KING) && std::abs(to_file - from_file) == 2) {
     // Move the rook too
     if (to_file > from_file) {
       // King-side
@@ -360,10 +341,7 @@ void GameState::apply_move(const std::string& uci_move)
   // Update castling rights
   update_castling(uci_move);
 
-  if (
-    moving == Piece::WHITE_PAWN || moving == Piece::BLACK_PAWN
-    || board_[to_rank][to_file] != Piece::EMPTY
-  ) {
+  if (moving == Piece::WHITE_PAWN || moving == Piece::BLACK_PAWN || board_[to_rank][to_file] != Piece::EMPTY) {
     halfmove_clock_ = 0;
   }
   else {

@@ -21,7 +21,7 @@
 static BotController*     g_bot        = nullptr;
 static std::atomic<bool>* g_bot_active = nullptr;
 
-#define bot (*g_bot)
+#define bot        (*g_bot)
 #define bot_active (*g_bot_active)
 
 // GUI widgets
@@ -218,16 +218,13 @@ static void on_calibrate_clicked(GtkWidget* widget, gpointer data)
       calib_state = 1;
       if (calibrate_btn)
         gtk_button_set_label(GTK_BUTTON(calibrate_btn), "Click TOP-LEFT (a8)");
-      gtk_label_set_text(
-        GTK_LABEL(status_label), "CALIBRATING: Click the TOP-LEFT corner of the board (a8 square)"
-      );
+      gtk_label_set_text(GTK_LABEL(status_label), "CALIBRATING: Click the TOP-LEFT corner of the board (a8 square)");
     }
   }
   else if (calib_state == 3) {
     calib_state = 4;
     gtk_label_set_text(
-      GTK_LABEL(status_label),
-      "Confirm recalibration? Press 'C' or click Calibrate again to confirm."
+      GTK_LABEL(status_label), "Confirm recalibration? Press 'C' or click Calibrate again to confirm."
     );
   }
   else if (calib_state == 4) {
@@ -261,8 +258,8 @@ static gint on_cpu_spin_input(GtkSpinButton* spin_button, gpointer new_value, gp
   double       max_val = gtk_adjustment_get_upper(gtk_spin_button_get_adjustment(spin_button));
   if (val > max_val) {
     bot.set_status(
-      "Warning: CPU threads limited to maximum based on your computer's specs: "
-      + std::to_string((int) max_val) + " threads."
+      "Warning: CPU threads limited to maximum based on your computer's specs: " + std::to_string((int) max_val)
+      + " threads."
     );
     g_object_set_data(G_OBJECT(spin_button), "skip_next_status", GINT_TO_POINTER(1));
     g_timeout_add(100, clear_skip_flag, spin_button);
@@ -277,8 +274,8 @@ static gint on_memory_spin_input(GtkSpinButton* spin_button, gpointer new_value,
   double       max_val = gtk_adjustment_get_upper(gtk_spin_button_get_adjustment(spin_button));
   if (val > max_val) {
     bot.set_status(
-      "Warning: RAM Hash limited to maximum based on your computer's specs (halved): "
-      + std::to_string((int) max_val) + " MB"
+      "Warning: RAM Hash limited to maximum based on your computer's specs (halved): " + std::to_string((int) max_val)
+      + " MB"
     );
     g_object_set_data(G_OBJECT(spin_button), "skip_next_status", GINT_TO_POINTER(1));
     g_timeout_add(100, clear_skip_flag, spin_button);
@@ -547,7 +544,7 @@ static void input_listener_thread()
                 bot.calibrate(calib_x1, calib_y1, root_x, root_y);
                 calib_state = 3;
 
-                auto* upd = new StatusUpdate{"Board calibrated! Ready to start."};
+                auto* upd   = new StatusUpdate{"Board calibrated! Ready to start."};
                 g_idle_add(update_status_idle, upd);
 
                 // Reset calibrate button label
@@ -579,114 +576,114 @@ static void apply_css(GtkWidget* widget)
 {
   GtkCssProvider* provider = gtk_css_provider_new();
 
-  const char* css = "window {"
-                    "  background-color: #11111b;"
-                    "}"
-                    "label {"
-                    "  color: #cdd6f4;"
-                    "  font-family: 'Inter', 'Segoe UI', sans-serif;"
-                    "  font-size: 16px;"
-                    "}"
-                    "label.title {"
-                    "  font-size: 24px;"
-                    "  font-weight: 800;"
-                    "  color: #89b4fa;"
-                    "}"
-                    "label.section {"
-                    "  font-size: 18px;"
-                    "  font-weight: 700;"
-                    "  color: #cba6f7;"
-                    "  margin-top: 8px;"
-                    "  margin-bottom: 4px;"
-                    "}"
-                    "label.status {"
-                    "  font-size: 16px;"
-                    "  color: #a6e3a1;"
-                    "  font-weight: 600;"
-                    "}"
-                    "label.mono {"
-                    "  font-size: 14px;"
-                    "  color: #6c7086;"
-                    "  font-family: 'JetBrains Mono', 'Fira Code', monospace;"
-                    "}"
-                    "button, togglebutton {"
-                    "  background: linear-gradient(180deg, #313244, #1e1e2e);"
-                    "  color: #cdd6f4;"
-                    "  border: 1px solid #45475a;"
-                    "  border-radius: 8px;"
-                    "  padding: 10px 16px;"
-                    "  font-family: 'Inter', sans-serif;"
-                    "  font-size: 16px;"
-                    "  font-weight: 600;"
-                    "  box-shadow: 0 2px 4px rgba(0,0,0,0.2);"
-                    "  transition: all 0.2s ease-in-out;"
-                    "}"
-                    "button:hover {"
-                    "  background: linear-gradient(180deg, #45475a, #313244);"
-                    "  border-color: #89b4fa;"
-                    "  box-shadow: 0 4px 8px rgba(0,0,0,0.3);"
-                    "}"
-                    "button:active {"
-                    "  background: #1e1e2e;"
-                    "  box-shadow: inset 0 2px 4px rgba(0,0,0,0.4);"
-                    "}"
-                    "button.toggle-on {"
-                    "  background: linear-gradient(180deg, #f38ba8, #eba0ac);"
-                    "  color: #11111b;"
-                    "  border-color: #f38ba8;"
-                    "  box-shadow: 0 0 10px rgba(243,139,168,0.4);"
-                    "}"
-                    "button.toggle-on:hover {"
-                    "  background: linear-gradient(180deg, #eba0ac, #f38ba8);"
-                    "}"
-                    "scale trough {"
-                    "  background-color: #313244;"
-                    "  border-radius: 4px;"
-                    "  min-height: 6px;"
-                    "}"
-                    "scale highlight {"
-                    "  background-color: #89b4fa;"
-                    "  border-radius: 4px;"
-                    "}"
-                    "scale slider {"
-                    "  background-color: #cdd6f4;"
-                    "  border-radius: 50%;"
-                    "  min-width: 16px;"
-                    "  min-height: 16px;"
-                    "  box-shadow: 0 2px 4px rgba(0,0,0,0.3);"
-                    "}"
-                    "combobox button {"
-                    "  background: #1e1e2e;"
-                    "  color: #cdd6f4;"
-                    "  border-color: #45475a;"
-                    "}"
-                    "spinbutton {"
-                    "  background: #1e1e2e;"
-                    "  color: #cdd6f4;"
-                    "  border: 1px solid #45475a;"
-                    "  border-radius: 6px;"
-                    "  padding: 4px;"
-                    "}"
-                    "separator {"
-                    "  background-color: #313244;"
-                    "  min-height: 1px;"
-                    "  margin: 8px 0;"
-                    "}"
-                    "textview {"
-                    "  background-color: #1e1e2e;"
-                    "  color: #a6adc8;"
-                    "}"
-                    "textview text {"
-                    "  background-color: #1e1e2e;"
-                    "  color: #a6adc8;"
-                    "  font-family: 'JetBrains Mono', 'Fira Code', monospace;"
-                    "  font-size: 12px;"
-                    "}"
-                    "scrolledwindow {"
-                    "  border: 1px solid #313244;"
-                    "  border-radius: 8px;"
-                    "  background-color: #1e1e2e;"
-                    "}";
+  const char* css          = "window {"
+                             "  background-color: #11111b;"
+                             "}"
+                             "label {"
+                             "  color: #cdd6f4;"
+                             "  font-family: 'Inter', 'Segoe UI', sans-serif;"
+                             "  font-size: 16px;"
+                             "}"
+                             "label.title {"
+                             "  font-size: 24px;"
+                             "  font-weight: 800;"
+                             "  color: #89b4fa;"
+                             "}"
+                             "label.section {"
+                             "  font-size: 18px;"
+                             "  font-weight: 700;"
+                             "  color: #cba6f7;"
+                             "  margin-top: 8px;"
+                             "  margin-bottom: 4px;"
+                             "}"
+                             "label.status {"
+                             "  font-size: 16px;"
+                             "  color: #a6e3a1;"
+                             "  font-weight: 600;"
+                             "}"
+                             "label.mono {"
+                             "  font-size: 14px;"
+                             "  color: #6c7086;"
+                             "  font-family: 'JetBrains Mono', 'Fira Code', monospace;"
+                             "}"
+                             "button, togglebutton {"
+                             "  background: linear-gradient(180deg, #313244, #1e1e2e);"
+                             "  color: #cdd6f4;"
+                             "  border: 1px solid #45475a;"
+                             "  border-radius: 8px;"
+                             "  padding: 10px 16px;"
+                             "  font-family: 'Inter', sans-serif;"
+                             "  font-size: 16px;"
+                             "  font-weight: 600;"
+                             "  box-shadow: 0 2px 4px rgba(0,0,0,0.2);"
+                             "  transition: all 0.2s ease-in-out;"
+                             "}"
+                             "button:hover {"
+                             "  background: linear-gradient(180deg, #45475a, #313244);"
+                             "  border-color: #89b4fa;"
+                             "  box-shadow: 0 4px 8px rgba(0,0,0,0.3);"
+                             "}"
+                             "button:active {"
+                             "  background: #1e1e2e;"
+                             "  box-shadow: inset 0 2px 4px rgba(0,0,0,0.4);"
+                             "}"
+                             "button.toggle-on {"
+                             "  background: linear-gradient(180deg, #f38ba8, #eba0ac);"
+                             "  color: #11111b;"
+                             "  border-color: #f38ba8;"
+                             "  box-shadow: 0 0 10px rgba(243,139,168,0.4);"
+                             "}"
+                             "button.toggle-on:hover {"
+                             "  background: linear-gradient(180deg, #eba0ac, #f38ba8);"
+                             "}"
+                             "scale trough {"
+                             "  background-color: #313244;"
+                             "  border-radius: 4px;"
+                             "  min-height: 6px;"
+                             "}"
+                             "scale highlight {"
+                             "  background-color: #89b4fa;"
+                             "  border-radius: 4px;"
+                             "}"
+                             "scale slider {"
+                             "  background-color: #cdd6f4;"
+                             "  border-radius: 50%;"
+                             "  min-width: 16px;"
+                             "  min-height: 16px;"
+                             "  box-shadow: 0 2px 4px rgba(0,0,0,0.3);"
+                             "}"
+                             "combobox button {"
+                             "  background: #1e1e2e;"
+                             "  color: #cdd6f4;"
+                             "  border-color: #45475a;"
+                             "}"
+                             "spinbutton {"
+                             "  background: #1e1e2e;"
+                             "  color: #cdd6f4;"
+                             "  border: 1px solid #45475a;"
+                             "  border-radius: 6px;"
+                             "  padding: 4px;"
+                             "}"
+                             "separator {"
+                             "  background-color: #313244;"
+                             "  min-height: 1px;"
+                             "  margin: 8px 0;"
+                             "}"
+                             "textview {"
+                             "  background-color: #1e1e2e;"
+                             "  color: #a6adc8;"
+                             "}"
+                             "textview text {"
+                             "  background-color: #1e1e2e;"
+                             "  color: #a6adc8;"
+                             "  font-family: 'JetBrains Mono', 'Fira Code', monospace;"
+                             "  font-size: 12px;"
+                             "}"
+                             "scrolledwindow {"
+                             "  border: 1px solid #313244;"
+                             "  border-radius: 8px;"
+                             "  background-color: #1e1e2e;"
+                             "}";
 
   gtk_css_provider_load_from_data(provider, css, -1, NULL);
   gtk_style_context_add_provider_for_screen(
@@ -767,8 +764,7 @@ static void activate(GtkApplication* app, gpointer user_data)
 
   GtkWidget* reset_btn = gtk_button_new_with_label("(R)eset Game");
   g_signal_connect(
-    reset_btn, "clicked",
-    G_CALLBACK(+[](GtkWidget* widget, gpointer data) { g_idle_add(reset_game_idle, NULL); }), NULL
+    reset_btn, "clicked", G_CALLBACK(+[](GtkWidget* widget, gpointer data) { g_idle_add(reset_game_idle, NULL); }), NULL
   );
   gtk_box_pack_start(GTK_BOX(vbox), reset_btn, FALSE, FALSE, 0);
 
@@ -842,11 +838,10 @@ static void activate(GtkApplication* app, gpointer user_data)
   memory_combo = gtk_combo_box_text_new();
   gtk_combo_box_text_append_text(GTK_COMBO_BOX_TEXT(memory_combo), "256 MB");
 
-  long phys_pages = sysconf(_SC_PHYS_PAGES);
-  long page_size  = sysconf(_SC_PAGE_SIZE);
-  long ram_mb     = (phys_pages * page_size) / (1024 * 1024);
-  long max_safe_ram =
-    ram_mb / 2;  // Prevent allocating 100% of physical RAM, which triggers OOM Killer!
+  long phys_pages   = sysconf(_SC_PHYS_PAGES);
+  long page_size    = sysconf(_SC_PAGE_SIZE);
+  long ram_mb       = (phys_pages * page_size) / (1024 * 1024);
+  long max_safe_ram = ram_mb / 2;  // Prevent allocating 100% of physical RAM, which triggers OOM Killer!
   if (max_safe_ram < 256)
     max_safe_ram = 256;
 
@@ -925,9 +920,7 @@ static void activate(GtkApplication* app, gpointer user_data)
   gtk_box_pack_start(GTK_BOX(vbox), status_label, FALSE, FALSE, 0);
 
   // ── PGN Sidebar ──
-  gtk_box_pack_start(
-    GTK_BOX(main_hbox), gtk_separator_new(GTK_ORIENTATION_VERTICAL), FALSE, FALSE, 0
-  );
+  gtk_box_pack_start(GTK_BOX(main_hbox), gtk_separator_new(GTK_ORIENTATION_VERTICAL), FALSE, FALSE, 0);
 
   GtkWidget* pgn_vbox = gtk_box_new(GTK_ORIENTATION_VERTICAL, 4);
   gtk_box_pack_start(GTK_BOX(main_hbox), pgn_vbox, TRUE, TRUE, 0);
@@ -936,9 +929,7 @@ static void activate(GtkApplication* app, gpointer user_data)
   gtk_box_pack_start(GTK_BOX(pgn_vbox), pgn_title, FALSE, FALSE, 0);
 
   GtkWidget* scrolled_window = gtk_scrolled_window_new(NULL, NULL);
-  gtk_scrolled_window_set_policy(
-    GTK_SCROLLED_WINDOW(scrolled_window), GTK_POLICY_NEVER, GTK_POLICY_AUTOMATIC
-  );
+  gtk_scrolled_window_set_policy(GTK_SCROLLED_WINDOW(scrolled_window), GTK_POLICY_NEVER, GTK_POLICY_AUTOMATIC);
   gtk_widget_set_size_request(scrolled_window, 200, -1);
   gtk_box_pack_start(GTK_BOX(pgn_vbox), scrolled_window, TRUE, TRUE, 0);
 
@@ -968,9 +959,7 @@ static void activate(GtkApplication* app, gpointer user_data)
     g_idle_add(update_move_idle, upd);
   };
 
-  bot.on_color_detected = [](bool is_white) {
-    g_idle_add(update_color_combo_idle, (gpointer) (intptr_t) is_white);
-  };
+  bot.on_color_detected = [](bool is_white) { g_idle_add(update_color_combo_idle, (gpointer) (intptr_t) is_white); };
 
   // Initialize bot subsystems
   if (!bot.init()) {
@@ -996,8 +985,7 @@ int run_gui(int argc, char** argv, BotController& bot_ref, std::atomic<bool>& bo
   input_thread.detach();
 
   // Launch GTK application (default flags ensures single-instance behavior)
-  GtkApplication* app =
-    gtk_application_new("org.riik.ChessyNotCheesy", G_APPLICATION_DEFAULT_FLAGS);
+  GtkApplication* app = gtk_application_new("org.riik.ChessyNotCheesy", G_APPLICATION_DEFAULT_FLAGS);
   g_signal_connect(app, "activate", G_CALLBACK(activate), NULL);
   int status = g_application_run(G_APPLICATION(app), argc, argv);
   g_object_unref(app);

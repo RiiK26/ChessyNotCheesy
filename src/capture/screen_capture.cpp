@@ -29,7 +29,7 @@ bool ScreenCapture::init()
     is_wayland_ = true;
 
     // Get screen dimensions using grim
-    FILE* f = popen("grim -t ppm - 2>/dev/null", "r");
+    FILE* f     = popen("grim -t ppm - 2>/dev/null", "r");
     if (f) {
       char header[16];
       if (fgets(header, sizeof(header), f) && strncmp(header, "P6", 2) == 0) {
@@ -112,15 +112,13 @@ bool ScreenCapture::alloc_shm(int width, int height)
   free_shm();
 
   ximage_ = XShmCreateImage(
-    display_, DefaultVisual(display_, DefaultScreen(display_)), 24, ZPixmap, nullptr, &shm_info_,
-    width, height
+    display_, DefaultVisual(display_, DefaultScreen(display_)), 24, ZPixmap, nullptr, &shm_info_, width, height
   );
 
   if (!ximage_)
     return false;
 
-  shm_info_.shmid =
-    shmget(IPC_PRIVATE, ximage_->bytes_per_line * ximage_->height, IPC_CREAT | 0600);
+  shm_info_.shmid = shmget(IPC_PRIVATE, ximage_->bytes_per_line * ximage_->height, IPC_CREAT | 0600);
   if (shm_info_.shmid == -1)
     return false;
 
@@ -141,8 +139,8 @@ bool ScreenCapture::capture_region_wayland(int x, int y, int width, int height)
   static std::string cached_cmd;
 
   if (x != last_x || y != last_y || width != last_w || height != last_h) {
-    cached_cmd = "grim -g \"" + std::to_string(x) + "," + std::to_string(y) + " "
-               + std::to_string(width) + "x" + std::to_string(height) + "\" -t ppm - 2>/dev/null";
+    cached_cmd = "grim -g \"" + std::to_string(x) + "," + std::to_string(y) + " " + std::to_string(width) + "x"
+               + std::to_string(height) + "\" -t ppm - 2>/dev/null";
     last_x     = x;
     last_y     = y;
     last_w     = width;

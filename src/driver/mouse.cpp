@@ -50,10 +50,10 @@ bool VirtualMouse::open(int screen_width, int screen_height)
   struct uinput_user_dev uidev;
   memset(&uidev, 0, sizeof(uidev));
   strncpy(uidev.name, "ChessyNotCheesy Pointer", UINPUT_MAX_NAME_SIZE);
-  uidev.id.bustype = BUS_USB;
-  uidev.id.vendor  = 0x1234;
-  uidev.id.product = 0x5678;
-  uidev.id.version = 1;
+  uidev.id.bustype    = BUS_USB;
+  uidev.id.vendor     = 0x1234;
+  uidev.id.product    = 0x5678;
+  uidev.id.version    = 1;
 
   uidev.absmin[ABS_X] = 0;
   uidev.absmax[ABS_X] = screen_width > 0 ? screen_width : 1920;
@@ -152,20 +152,20 @@ bool VirtualMouse::drag(int from_x, int from_y, int to_x, int to_y)
   random_delay(20, 40);
 
   // Interpolate the movement with easing for human-like velocity
-  int dx = to_x - from_x;
-  int dy = to_y - from_y;
+  int dx       = to_x - from_x;
+  int dy       = to_y - from_y;
 
   // Calculate distance to determine dynamic steps
   double dist  = std::sqrt(dx * dx + dy * dy);
   int    steps = std::max(15, std::min(45, (int) (dist / 10.0)));
 
   for (int i = 1; i <= steps; ++i) {
-    double t = (double) i / steps;
+    double t      = (double) i / steps;
     // Cubic ease-in-out
     double ease_t = t < 0.5 ? 4 * t * t * t : 1 - std::pow(-2 * t + 2, 3) / 2;
 
-    int cur_x = from_x + (dx * ease_t);
-    int cur_y = from_y + (dy * ease_t);
+    int cur_x     = from_x + (dx * ease_t);
+    int cur_y     = from_y + (dy * ease_t);
 
     move_to(cur_x, cur_y);
     std::this_thread::sleep_for(std::chrono::milliseconds(random_range(2, 5)));

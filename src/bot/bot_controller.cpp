@@ -85,7 +85,7 @@ void BotController::start()
   should_stop_ = false;
   running_     = true;
 
-  bot_thread_ = std::thread(&BotController::bot_loop, this);
+  bot_thread_  = std::thread(&BotController::bot_loop, this);
 
   set_status("Bot RUNNING — watching for moves...");
 }
@@ -113,7 +113,7 @@ void BotController::calibrate(int tl_x, int tl_y, int br_x, int br_y)
 
   std::string b, p;
   if (!theme_manager_.load_default_config(b, p)) {
-    auto pieces = theme_manager_.get_available_pieces();
+    auto pieces    = theme_manager_.get_available_pieces();
     // Prefer 'neo' theme as it is the chess.com default
     bool found_neo = false;
     for (const auto& candidate : pieces) {
@@ -208,7 +208,7 @@ void BotController::bot_loop()
     Board detected_board = board_reader_.read_board();
 
     // Debounce: check if detected_board is identical to last_seen_board_
-    bool identical = true;
+    bool identical       = true;
     for (int r = 0; r < 8; r++) {
       for (int f = 0; f < 8; f++) {
         if (detected_board[r][f] != last_seen_board_[r][f]) {
@@ -349,10 +349,7 @@ bool BotController::execute_move(const std::string& uci_move)
   board_reader_.get_square_center(from_file, from_rank, from_x, from_y);
   board_reader_.get_square_center(to_file, to_rank, to_x, to_y);
 
-  printf(
-    "[ChessyNotCheesy] Move %s: click (%d,%d) → (%d,%d)\n", uci_move.c_str(), from_x, from_y, to_x,
-    to_y
-  );
+  printf("[ChessyNotCheesy] Move %s: click (%d,%d) → (%d,%d)\n", uci_move.c_str(), from_x, from_y, to_x, to_y);
 
   // Drag the piece from source to destination. This works across all chess.com move methods.
   if (!mouse_.drag(from_x, from_y, to_x, to_y))
@@ -419,7 +416,7 @@ bool BotController::click_promotion(char promo_piece)
   }
 
   // Calculate the click position based on square size
-  int sq_size = board_reader_.get_square_size();
+  int sq_size      = board_reader_.get_square_size();
 
   // Get the last move destination to find the file
   std::string last = game_state_.get_last_move();

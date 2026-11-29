@@ -17,7 +17,8 @@
  */
 
 // Chess piece types
-enum class Piece : int {
+enum class Piece : int
+{
   EMPTY = 0,
   WHITE_PAWN,
   WHITE_KNIGHT,

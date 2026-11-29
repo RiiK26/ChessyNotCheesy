@@ -202,10 +202,8 @@ std::string StockfishEngine::wait_for(const std::string& prefix, int timeout_ms)
     }
     else {
       // Buffer doesn't have a full line, wait for more data
-      auto elapsed = std::chrono::duration_cast<std::chrono::milliseconds>(
-                       std::chrono::steady_clock::now() - start
-      )
-                       .count();
+      auto elapsed =
+        std::chrono::duration_cast<std::chrono::milliseconds>(std::chrono::steady_clock::now() - start).count();
       if (elapsed >= timeout_ms)
         return "";
 
@@ -218,7 +216,7 @@ std::string StockfishEngine::wait_for(const std::string& prefix, int timeout_ms)
       pfd.events  = POLLIN;
       pfd.revents = 0;
 
-      int ret = poll(&pfd, 1, remaining);
+      int ret     = poll(&pfd, 1, remaining);
       if (ret <= 0)
         return "";
 
