@@ -36,14 +36,14 @@ Unlike traditional chess bots or browser extensions that inject JavaScript, read
 <details>
 <summary><b>Requirements</b></summary>
 
-### 🖥️ Requirements
+### Requirements
 This project is built exclusively for Linux and is fully tested on both **Arch Linux / X11** and **Arch Linux / Wayland (e.g. labwc, sway, hyprland)**.
 </details>
 
 <details>
 <summary><b>Dependencies</b></summary>
 
-### ⛓️ Dependencies
+### Dependencies
 To compile and run this project, the following packages must be installed:
 - `g++` (Compiler with C++17 support)
 - `make`
