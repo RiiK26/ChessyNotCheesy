@@ -4,13 +4,11 @@
     <img src="images/Icon_256.png" alt="Logo" width="125"/>
 </p>
 
-**ChessyNotCheesy** is a highly optimized, fully autonomous computer-vision based chess bot designed to play on Chess.com directly from your Linux desktop, powered by the **Stockfish** engine.
+**ChessyNotCheesy** is a highly optimized, fully autonomous computer-vision based chess bot designed to play on any chessboard on web directly from your Linux desktop, powered by the [**Stockfish**](https://github.com/official-stockfish/Stockfish) engine. And you must have installed stockfish binary on your computer
 
 Unlike traditional chess bots or browser extensions that inject JavaScript, read browser memory, or hook into the DOM, **ChessyNotCheesy operates entirely outside the browser**. It acts exactly like a human player: it "looks" at your screen using native screen capture (`XShm` or `grim`) and "clicks" the mouse using hardware-level input simulation (a `/dev/uinput` virtual tablet driver).
 
----
-
-## 📸 Preview
+## Preview
 <summary>
 <div align="center">
   <b>Calibration & Setup</b><br>
@@ -20,7 +18,7 @@ Unlike traditional chess bots or browser extensions that inject JavaScript, read
   <img src="images/Play.gif" alt="Play" width="600"/>
 </div>
 
-## ✨ Features
+## Features
 
 - **100% External Vision System**: Uses OpenCV `TM_SQDIFF_NORMED` template matching to read the board visually. Completely immune to board highlights, last-move indicators, and square colors.
 - **Universal Linux Support**: Fully supports both **X11** and **Wayland** display servers dynamically out-of-the-box!
@@ -29,19 +27,17 @@ Unlike traditional chess bots or browser extensions that inject JavaScript, read
 - **Built-in GTK3 GUI**:
   - Real-time PGN generation and tracking.
   - Live engine evaluation (e.g., `eval: +1.20`).
-  - Adjustable Stockfish calculation depth (defaults to 4).
+  - Adjustable Stockfish calculation depth
   - Configurable artificial delay between moves to mimic human thinking time.
   - Global Hotkeys: `` ` `` to start/stop, `C` to calibrate, `R` to reset game memory, `1` for White, `2` for Black, `LEFT SHIFT + -/+` to adjust min mouse delay, `CTRL + SHIFT + -/+` to adjust max mouse delay.
 - **Robust State Engine**: Handles move parsing, en-passant, and castling rules seamlessly without parsing algebraic notation from the website DOM.
 
----
-
-## 🛠️ Requirements & Dependencies
+## Requirements & Dependencies
 <details>
 <summary><b>Requirements</b></summary>
 
 ### 🖥️ Requirements
-This project is built exclusively for Linux and is fully tested on both **Arch Linux / X11** and **Arch Linux / Wayland (e.g. labwc, sway, hyprland)**. 
+This project is built exclusively for Linux and is fully tested on both **Arch Linux / X11** and **Arch Linux / Wayland (e.g. labwc, sway, hyprland)**.
 </details>
 
 <details>
@@ -65,8 +61,7 @@ An automated script is provided to install all necessary dependencies and system
 *(If you are on Debian/Ubuntu or Fedora, you must manually install the equivalent packages (`build-essential`, `libopencv-dev`, `libxtst-dev`, `grim`, `slurp`, etc) and create your own udev rules).*
 </details>
 
----
-## 🚀 Getting Started
+## Getting Started
 <details>
 <summary><b>Option 1: Pre-compiled Releases (Recommended)</b></summary>
 
@@ -104,20 +99,18 @@ make -j$(nproc)
 ```
 </details>
 
----
-## 🖥️ Application Scripts
+## Application Scripts
 We provide convenient scripts to manage your installation (located in the `scripts/` folder):
 
 - **Install/Setup (`install.sh`)**: Installs Arch Linux dependencies, configures `udev` rules so the bot can listen to global hotkeys without requiring `sudo` on every launch, and creates a pure GUI desktop shortcut.
 - **Update (`update.sh`)**: Automatically fetches the latest `.zip` release from GitHub, downloads it, extracts it, and overwrites your current installation seamlessly.
 - **Uninstall (`uninstall.sh`)**: Removes the desktop shortcuts and cleans up the `udev` rules from your system.
 
----
-## 🎮 How to Use
+## How to Use
 
-1. **Setup Chess.com**: 
-   - Open a game on Chess.com.
-   - **Important:** Set your piece style to **Neo** and board style to **Wood**. If you prefer other styles, you must update the templates in `themes/pieces/(add new themes folder for pieces here or board in board folder)` and adjust the [Default Config](themes/default.cfg).
+1. **Setup Chess**:
+   - Open a game on any chess platform.
+   - **Important:** Set your piece style to **Neo** and board style to **Wood**. If you prefer other styles, you must add or update another templates in `themes/pieces/(add new themes folder for pieces here or board in board folder)` and adjust the [Default Config](themes/default.cfg).
    - Set move method to **Drag or Click**.
    - Set piece animation to **Slow** or **Medium** (Default).
    - Ensure the entire board is visible on your primary monitor without obstruction.
@@ -134,14 +127,10 @@ We provide convenient scripts to manage your installation (located in the `scrip
    - Watch it play automatically!
    - When the game ends, press `R` to reset the bot's memory for the next game.
 
----
-
-## ⚠️ Disclaimer
+## Disclaimer
 
 This project is strictly for **educational and research purposes**. Using automated bots on Chess.com violates their Terms of Service and will likely result in your account being banned. The developers hold no responsibility for any consequences that arise from using this software. **Do not use this tool to cheat against human players.**
 
----
+## License
 
-## 📝 License
-
-This project is licensed under the GPL-3.0 License - see the [LICENSE](License) file for details.
+This project licensed under [**GPL-3.0**](license)
